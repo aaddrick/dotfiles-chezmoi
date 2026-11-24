@@ -12,6 +12,10 @@ _k_friendly_name=Keyboard Layout Switcher
 C524C3F611C877BF4712279E45D95127-Ctrl+Shift+Space=Ctrl+Shift+Space,Ctrl+Shift+Space,Hermes shortcut: Ctrl+Shift+Space
 _k_friendly_name=Hermes
 
+[com.slack.Slack]
+5645E57E2CD0AF7566841C7F27F9E339-Ctrl+Shift+Space=Ctrl+Shift+Space,Ctrl+Shift+Space,Slack shortcut: Ctrl+Shift+Space
+_k_friendly_name=Slack
+
 [desktop]
 7EE1B2723273E2CDCE88C7A44BB0D918-Ctrl+Alt+Space=none,Ctrl+Alt+Space,Claude shortcut: Ctrl+Alt+Space
 C7DC48438BAE9DAA09D6C0F676F7D850-Ctrl+Alt+Space=Ctrl+Alt+Space,Ctrl+Alt+Space,Claude shortcut: Ctrl+Alt+Space
