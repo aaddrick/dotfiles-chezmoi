@@ -65,7 +65,8 @@
     "attention-control@attention-control": true,
     "latent-space@claude-code-bbs": true,
     "building-with-typesafe-jev@synced": false,
-    "directing-agent-teams@directing-agent-teams": true
+    "directing-agent-teams@directing-agent-teams": true,
+    "tesla-coil-music@arc-audio": true
   },
   "extraKnownMarketplaces": {
     "ticketmill": {
@@ -102,6 +103,12 @@
       "source": {
         "source": "github",
         "repo": "aaddrick/directing-agent-teams"
+      }
+    },
+    "arc-audio": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/tesla-coil-music"
       }
     }
   },
