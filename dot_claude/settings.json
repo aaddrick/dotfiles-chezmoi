@@ -10,6 +10,10 @@
     "pr": ""
   },
   "permissions": {
+    "deny": [
+      "Bash(swamp extension push:*)",
+      "Bash(swamp extension promote:*)"
+    ],
     "defaultMode": "auto"
   },
   "model": "opus",
@@ -109,6 +113,12 @@
       "source": {
         "source": "github",
         "repo": "aaddrick/tesla-coil-music"
+      }
+    },
+    "building-with-swampclub": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/building-with-swampclub"
       }
     }
   },
