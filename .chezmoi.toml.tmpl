@@ -5,7 +5,7 @@
 */ -}}
 
 {{- $defaultRole := "workstation" -}}
-{{- if eq .chezmoi.hostname "mimir" -}}
+{{- if has .chezmoi.hostname (list "mimir" "tanngrisnir") -}}
 {{-   $defaultRole = "homelab" -}}
 {{- end -}}
 {{- $role := promptStringOnce . "machineRole" "Machine role (workstation|homelab)" $defaultRole -}}

@@ -17,6 +17,10 @@ That's the whole fresh-machine flow. Two interactive prompts along the way:
 1. Your sudo password, once, so the bootstrap can write `/etc/sudoers.d/90-$USER-nopasswd`. Every sudo call after that is non-interactive.
 2. Your Bitwarden master password, once, to unlock the vault.
 
+## Machine roles
+
+`chezmoi init` asks for a role once per machine. `homelab` (the default on `mimir` and `tanngrisnir`) skips desktop apps, LaTeX, language servers and all KDE config. `workstation` gets everything.
+
 ## macOS
 
 The same command works on an Apple silicon Mac. It installs Homebrew and chezmoi, backs up any files it would replace, shows a diff, and asks before applying.
