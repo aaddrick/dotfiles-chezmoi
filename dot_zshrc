@@ -28,6 +28,9 @@ alert() {
 # Claude alias
 alias claudep='claude -p'
 
+# Bitwarden: unlock the vault for this shell
+bwu() { export BW_SESSION="$(bw unlock --raw)"; }
+
 # Reload this file (sb kept for muscle memory)
 alias sz='source ~/.zshrc'
 alias sb='sz'
