@@ -9,16 +9,7 @@ Brewfile
 20-install-packages.sh
 30-install-npm-globals.sh
 
-# bash + KDE config
 .bashrc
-.config/kglobalshortcutsrc
-.config/khotkeysrc
-.config/k*rc
-.config/kdeglobals
-.config/kdedefaults
-.config/plasma*
-.config/powerdevilrc
-.config/gtk*
 
 # Personal secrets stay off the Mac. Ignored entries are never rendered, so
 # macOS needs no Bitwarden session at all.
@@ -42,4 +33,16 @@ intelephense
 20-brew-bundle.sh
 .zshrc
 .zprofile
+{{ end -}}
+
+{{ if or (eq .chezmoi.os "darwin") (ne .machineRole "workstation") -}}
+# --- KDE, Konsole and theme config: Linux workstations only ------------------
+.config/kglobalshortcutsrc
+.config/khotkeysrc
+.config/k*rc
+.config/kdeglobals
+.config/kdedefaults
+.config/plasma*
+.config/powerdevilrc
+.config/gtk*
 {{ end -}}
