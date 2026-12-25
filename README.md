@@ -29,7 +29,7 @@ The same command works on an Apple silicon Mac. It installs Homebrew and chezmoi
 |---|---|---|
 | Packages | dnf, Flatpak and npm scripts | `Brewfile` |
 | Desktop | KDE shortcuts, window, panel, Konsole and theme config | None |
-| Shell | `.bashrc` | `.zshrc` + untracked `~/.zshrc.local` |
+| Shell | `.bashrc` + untracked `~/.bashrc.local`, `~/.bashenv.local` | `.zshrc` + untracked `~/.zshrc.local` |
 | Secrets | Bitwarden | None applied |
 | Commit signing | Always | Only if `~/.ssh/github_signing.pub` exists |
 | Claude Code | Settings, plugins, status line, skills, agents, `CLAUDE.md` | Shared settings, status line and skills |

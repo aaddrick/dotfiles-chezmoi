@@ -226,7 +226,8 @@ echo "  - Open a new terminal (or 'source ~/.bashrc') to pick up the new env"
 echo
 echo "  Interactive auth (one-time, rotating tokens no longer in Bitwarden):"
 echo "    1. claude                          # triggers Claude Code OAuth in the browser"
-echo "    2. First Gmail MCP tool call via Claude Code triggers Gmail OAuth"
+echo "    2. gh auth login                   # GitHub CLI; also used for git pushes"
+echo "    3. First Gmail MCP tool call via Claude Code triggers Gmail OAuth"
 echo "       (reads ~/.gmail-mcp/gcp-oauth.keys.json, writes ~/.gmail-mcp/credentials.json)"
 echo
 if [ "${#collisions[@]}" -gt 0 ]; then

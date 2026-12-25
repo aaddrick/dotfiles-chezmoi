@@ -14,7 +14,6 @@ Brewfile
 # Personal secrets stay off the Mac. Ignored entries are never rendered, so
 # macOS needs no Bitwarden session at all.
 .aws
-.config/gh
 .gmail-mcp
 .ssh
 intelephense
