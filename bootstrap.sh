@@ -191,11 +191,11 @@ else
   log "Snapshot complete — originals still in place, backups at $BACKUP_DIR"
 fi
 
-# 7. Pre-create external git-repo targets -------------------------------------
-# chezmoi can fail on first run with "chdir: no such file or directory" for
-# git-repo externals if it tries to pull before the target dir exists.
-# Pre-creating the directories ensures the clone path works reliably.
-mkdir -p "$HOME/.config/nvim"
+# 7. Parent directory for git-repo externals -----------------------------------
+# Create only the parent. If .config/nvim itself exists but isn't a clone,
+# chezmoi runs `git pull` in it and fails, so remove it when it is empty.
+mkdir -p "$HOME/.config"
+rmdir "$HOME/.config/nvim" 2>/dev/null || true
 
 # 8. chezmoi apply ------------------------------------------------------------
 if [ "$OS" = "Darwin" ]; then
