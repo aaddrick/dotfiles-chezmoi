@@ -1,0 +1,31 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "autoCompactEnabled": true,
+  "cleanupPeriodDays": 365,
+  "env": {
+    "CLAUDE_AFK_TIMEOUT_MS": "604800000",
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "4",
+    "CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY": "20",
+    "CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS": "1800000"
+  },
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(swamp extension push:*)",
+      "Bash(swamp extension promote:*)"
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh"
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "voiceEnabled": true
+}

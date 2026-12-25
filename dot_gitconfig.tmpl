@@ -1,0 +1,21 @@
+{{- $gh := "/usr/bin/gh" -}}
+{{- if eq .chezmoi.os "darwin" }}{{ $gh = "/opt/homebrew/bin/gh" }}{{ end -}}
+{{- $signingKey := joinPath .chezmoi.homeDir ".ssh/github_signing.pub" -}}
+{{- /* Linux always signs. On macOS, sign only once the key exists, or every commit would fail. */ -}}
+{{- $sign := or (ne .chezmoi.os "darwin") (stat $signingKey) -}}
+[credential "https://github.com"]
+	helper = 
+	helper = !{{ $gh }} auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !{{ $gh }} auth git-credential
+[user]
+	email = aaddrick@gmail.com
+	name = aaddrick
+{{- if $sign }}
+	signingkey = {{ $signingKey }}
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+{{- end }}

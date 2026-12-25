@@ -23,8 +23,8 @@ fi
 
 # Calculate padding for line 1
 # Strip ANSI codes for length calculation
-user_host_dir_plain=$(echo "$user_host_dir" | sed 's/\x1b\[[0-9;]*m//g')
-context_info_plain=$(echo "$context_info" | sed 's/\x1b\[[0-9;]*m//g')
+user_host_dir_plain=$(echo "$user_host_dir" | sed $'s/\x1b\\[[0-9;]*m//g')
+context_info_plain=$(echo "$context_info" | sed $'s/\x1b\\[[0-9;]*m//g')
 
 if [ -n "$context_info" ]; then
     left_len=${#user_host_dir_plain}
@@ -54,7 +54,7 @@ if [ -n "$model_name" ] && [ "$model_name" != "null" ]; then
 fi
 
 # Calculate padding for line 2
-branch_info_plain=$(echo "$branch_info" | sed 's/\x1b\[[0-9;]*m//g')
+branch_info_plain=$(echo "$branch_info" | sed $'s/\x1b\\[[0-9;]*m//g')
 
 if [ -n "$branch_info" ] && [ -n "$model_info" ]; then
     left_len=${#branch_info_plain}

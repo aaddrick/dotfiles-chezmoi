@@ -10,6 +10,9 @@
 {{- end -}}
 {{- $role := promptStringOnce . "machineRole" "Machine role (workstation|homelab)" $defaultRole -}}
 
+# Wherever the repo was when `chezmoi init` ran (default ~/.local/share/chezmoi).
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
 encryption = "age"
 
 [age]
@@ -23,7 +26,9 @@ encryption = "age"
     # Automatically commit dotfile edits made via `chezmoi edit`, and push
     # them to the remote. Keeps the source repo in sync without manual git.
     autoCommit = true
-    autoPush   = true
+    # macOS never auto-pushes: this repo is public and the Mac holds work config,
+    # so review with `chezmoi git log` and push by hand.
+    autoPush   = {{ ne .chezmoi.os "darwin" }}
     # Draft commit messages via `claude -p --model claude-sonnet-4-6`.
     #
     # The raw-string scaffolding below keeps the inner template literal.
@@ -32,7 +37,7 @@ encryption = "age"
     # The helper script itself handles claude invocation, markdown fence
     # stripping, and fallback. The test-x guard handles the first-run case
     # where the helper has not been applied yet.
-    commitMessageTemplate = '''{{`{{ output "sh" "-c" "test -x /home/aaddrick/.local/bin/chezmoi-commit-message.sh && /home/aaddrick/.local/bin/chezmoi-commit-message.sh /home/aaddrick/.local/share/chezmoi || echo chore: update dotfiles" }}`}}'''
+    commitMessageTemplate = '''{{`{{ output "sh" "-c" "test -x `}}{{ .chezmoi.homeDir }}{{`/.local/bin/chezmoi-commit-message.sh && `}}{{ .chezmoi.homeDir }}{{`/.local/bin/chezmoi-commit-message.sh `}}{{ .chezmoi.sourceDir }}{{` || echo chore: update dotfiles" }}`}}'''
 
 [data]
     machineRole = {{ $role | quote }}

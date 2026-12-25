@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# werk narrator, one call: werk-say OUT.wav "Sentence one." 0.38 "Sentence two." 0.5 "Key." 1.0 "Next."
+# Odd args after OUT are text pieces, even args are gaps in seconds. Writes OUT (with FX) and OUT.raw.wav (dry).
+# Every file starts with 0.15 s of silence and ends with 0.4 s; the FX file is ~17 ms shorter than the dry one.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+venv=${WERK_TTS_VENV:-$HOME/source/creative/werk/werk-video/tts/.venv}
+[ -x "$venv/bin/python" ] || { echo "no Kokoro venv at $venv; see SKILL.md Setup" >&2; exit 2; }
+out=$1; shift; raw="${out%.wav}.raw.wav"; log="${out%.wav}.tts.log"
+"$venv/bin/python" -I "$here/line.py" bf_emma "$raw" "$@" >"$log" 2>&1 || { cat "$log" >&2; exit 1; }
+"$here/voice_fx.sh" "$raw" "$out"
+echo "silences in the dry file (start-end, duration); joins are the ones near your requested gaps:"
+ffmpeg -hide_banner -i "$raw" -af "silencedetect=noise=-40dB:d=0.06" -f null - 2>&1 \
+ | grep -oE "silence_(start|end): [0-9.]+( \| silence_duration: [0-9.]+)?" \
+ | awk '/start/{s=$2} /end/{printf "  %6.2f-%6.2f  %.3f s\n", s, $2, $5}'
+printf "duration (FX file): %s s\n" "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")"

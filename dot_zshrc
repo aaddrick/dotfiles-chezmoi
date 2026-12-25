@@ -1,0 +1,54 @@
+# ~/.zshrc: macOS only (Linux uses ~/.bashrc). Managed by chezmoi.
+# Machine-specific aliases, work config and secrets go in ~/.zshrc.local.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# History
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# Completion
+autoload -Uz compinit && compinit
+
+# ls / grep (BSD ls uses -G for colour)
+alias ls='ls -G'
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias grep='grep --color=auto'
+
+# Notify when a long command finishes:  sleep 10; alert
+alert() {
+  local rc=$? title=Done
+  (( rc )) && title="Failed ($rc)"
+  osascript -e "display notification \"$title\" with title \"Terminal\" sound name \"Glass\""
+}
+
+# Claude alias
+alias claudep='claude -p'
+
+# Reload this file (sb kept for muscle memory)
+alias sz='source ~/.zshrc'
+alias sb='sz'
+
+# zoxide
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+
+# atuin
+if command -v atuin >/dev/null; then
+  eval "$(atuin init zsh)"
+
+  # Ctrl-R shows only my own commands; Alt-R shows everything, agents included
+  _atuin_search_mine() { _atuin_search --author '$all-user' "$@" }
+  _atuin_search_mine_viins() { _atuin_search_mine --keymap-mode=vim-insert }
+  zle -N atuin-search-mine _atuin_search_mine
+  zle -N atuin-search-mine-viins _atuin_search_mine_viins
+  bindkey -M emacs '^r' atuin-search-mine
+  bindkey -M viins '^r' atuin-search-mine-viins
+  bindkey -M emacs '^[r' atuin-search
+  bindkey -M viins '^[r' atuin-search-viins
+fi
+
+# Machine-local config (not in the repo). Keep last so it can override.
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

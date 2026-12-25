@@ -1,0 +1,43 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Merges managed settings into the existing ~/.claude/settings.json and keeps
+  everything else, because Claude Code and /plugin write to that file too.
+    all machines: .chezmoitemplates/claude-settings-shared.json
+    Linux only:   .chezmoitemplates/claude-settings-linux.json (plugins, UI)
+  Plugins on the Mac are deliberately unmanaged: this repo is public.
+*/ -}}
+{{- $raw := .chezmoi.stdin | trim | default "{}" -}}
+{{- $s := fromJson $raw -}}
+{{- $layers := list (includeTemplate "claude-settings-shared.json" | fromJson) -}}
+{{- $atuin := "/opt/homebrew/bin/atuin" -}}
+{{- if ne .chezmoi.os "darwin" -}}
+{{-   $layers = prepend $layers (includeTemplate "claude-settings-linux.json" | fromJson) -}}
+{{-   $atuin = joinPath .chezmoi.homeDir ".atuin/bin/atuin" -}}
+{{- end -}}
+{{- /* Objects merge one level deep; anything else is replaced. */ -}}
+{{- range $layer := $layers -}}
+{{-   range $k, $v := $layer -}}
+{{-     if and (kindIs "map" $v) (kindIs "map" (get $s $k)) -}}
+{{-       range $k2, $v2 := $v }}{{ $_ := set (get $s $k) $k2 $v2 }}{{ end -}}
+{{-     else -}}
+{{-       $_ := set $s $k $v -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{- /* Effort is left at Claude Code's default. */ -}}
+{{- $_ := unset $s "effortLevel" -}}
+{{- range $m, $cfg := (get $s "modelSettings" | default dict) }}{{ $_ := unset $cfg "effortLevel" }}{{ end -}}
+{{- /* Add the atuin hook only to events that have no hooks yet. */ -}}
+{{- if not (hasKey $s "hooks") }}{{ $_ := set $s "hooks" dict }}{{ end -}}
+{{- range $event := list "PreToolUse" "PostToolUse" "PostToolUseFailure" -}}
+{{-   if not (hasKey $s.hooks $event) -}}
+{{-     $hook := dict "type" "command" "command" (printf "%s hook claude-code" $atuin) -}}
+{{-     $_ := set $s.hooks $event (list (dict "matcher" "^Bash$" "hooks" (list $hook))) -}}
+{{-   end -}}
+{{- end -}}
+{{- /* Leave the file untouched if only key order or spacing would change. */ -}}
+{{- if eq (toJson $s) (fromJson $raw | toJson) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson $s }}
+{{- end -}}

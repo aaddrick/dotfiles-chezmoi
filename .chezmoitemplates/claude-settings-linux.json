@@ -1,0 +1,69 @@
+{
+  "model": "opus",
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "php-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "ticketmill@ticketmill": false,
+    "attention-control@attention-control": true,
+    "latent-space@claude-code-bbs": true,
+    "building-with-typesafe-jev@synced": false,
+    "directing-agent-teams@directing-agent-teams": true,
+    "tesla-coil-music@arc-audio": true
+  },
+  "extraKnownMarketplaces": {
+    "ticketmill": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/ticketmill"
+      }
+    },
+    "building-with-typesafe-jev": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/building-with-typesafe-jev"
+      }
+    },
+    "claude-code-bbs": {
+      "source": {
+        "source": "github",
+        "repo": "mattfogel/claude-code-bbs"
+      }
+    },
+    "building-with-decision-models": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/aaddrick/building-with-decision-models.git"
+      }
+    },
+    "directing-agent-teams": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/directing-agent-teams"
+      }
+    },
+    "arc-audio": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/tesla-coil-music"
+      }
+    },
+    "building-with-swampclub": {
+      "source": {
+        "source": "github",
+        "repo": "aaddrick/building-with-swampclub"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "autoCompactWindow": "auto"
+    }
+  }
+}
