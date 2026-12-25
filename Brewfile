@@ -25,7 +25,7 @@ brew "flock"
 brew "go"
 brew "mas"
 brew "ninja"
-brew "node@24", link: true
+brew "node@24", link: :overwrite  # bitwarden-cli pulls in node, which writes npm files that block a plain link
 brew "podman"
 brew "uv"
 
