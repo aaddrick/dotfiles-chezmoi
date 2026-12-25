@@ -1,3 +1,6 @@
+# Machine-local environment that non-interactive shells need too (not in the repo).
+[ -f ~/.bashenv.local ] && . ~/.bashenv.local
+
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
@@ -151,3 +154,16 @@ if [ -f '/home/aaddrick/google-cloud-sdk/path.bash.inc' ]; then . '/home/aaddric
 export PATH=/home/aaddrick/.local/zig:$PATH
 
 export PATH="$HOME/development/flutter/bin:$PATH"
+
+# gcloud completion
+if [ -f '/home/aaddrick/google-cloud-sdk/completion.bash.inc' ]; then . '/home/aaddrick/google-cloud-sdk/completion.bash.inc'; fi
+
+# mise
+[ -x "$HOME/.local/bin/mise" ] && eval "$("$HOME/.local/bin/mise" activate bash)"
+
+# atuin
+[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
+command -v atuin >/dev/null && eval "$(atuin init bash)"
+
+# Machine-local config and keys (not in the repo). Keep last so it can override.
+[ -f ~/.bashrc.local ] && . ~/.bashrc.local
