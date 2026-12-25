@@ -8,6 +8,11 @@
 #
 # Prereqs: sudo access (for chezmoi install on Fedora/Nobara), interactive TTY
 # (for bw login/unlock prompts).
+#
+# macOS: installs Homebrew + chezmoi, then shares steps 5-8. It skips
+# passwordless sudo, Bitwarden and the age key, because .chezmoiignore keeps
+# every secret-bearing file off the Mac. It also shows a diff and asks before
+# applying.
 
 set -euo pipefail
 
@@ -16,6 +21,18 @@ REPO="https://github.com/aaddrick/dotfiles-chezmoi.git"
 log() { printf '\033[1;34m[bootstrap]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[bootstrap error]\033[0m %s\n' "$*" >&2; exit 1; }
 
+OS="$(uname -s)"
+
+if [ "$OS" = "Darwin" ]; then
+# macOS prerequisites ---------------------------------------------------------
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  log "Installing Homebrew"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+command -v chezmoi >/dev/null 2>&1 || { log "Installing chezmoi"; brew install chezmoi; }
+
+else
 # 0. Passwordless sudo --------------------------------------------------------
 # Done first so every subsequent sudo call (dnf install, chezmoi apply scripts)
 # is non-interactive. This is the one and only sudo password prompt of the
@@ -131,6 +148,8 @@ else
   log "chezmoi already installed: $(command -v chezmoi)"
 fi
 
+fi # end of Linux-only steps
+
 # 5. chezmoi init (clone + render config, no apply yet) ----------------------
 # Splitting init from apply lets us enumerate what chezmoi is about to touch
 # and snapshot any pre-existing targets BEFORE they get overwritten.
@@ -179,11 +198,29 @@ fi
 mkdir -p "$HOME/.config/nvim"
 
 # 8. chezmoi apply ------------------------------------------------------------
+if [ "$OS" = "Darwin" ]; then
+  log "Changes chezmoi would make:"
+  chezmoi --no-pager diff --exclude=externals,scripts
+  read -r -p "Apply these changes and install the Brewfile? [y/N] " reply
+  case "$reply" in
+    [yY]*) ;;
+    *) log "Nothing applied. Run 'chezmoi apply' when ready."; exit 0 ;;
+  esac
+fi
+
 log "Running chezmoi apply"
 chezmoi apply
 
 log "Done."
 echo
+if [ "$OS" = "Darwin" ]; then
+  echo "Next steps:"
+  echo "  - Put machine-only aliases and secrets in ~/.zshrc.local"
+  echo "  - Open a new terminal, then run 'claude' and 'gh auth login' if needed"
+  [ "${#collisions[@]}" -eq 0 ] || echo "  - Previous versions of replaced files are in $BACKUP_DIR"
+  exit 0
+fi
+
 echo "Next steps:"
 echo "  - Open a new terminal (or 'source ~/.bashrc') to pick up the new env"
 echo

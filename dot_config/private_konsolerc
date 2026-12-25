@@ -1,0 +1,9 @@
+[General]
+ConfigVersion=1
+
+[Notification Messages]
+CloseAllTabs=false
+CloseSingleTab=true
+
+[UiSettings]
+ColorScheme=

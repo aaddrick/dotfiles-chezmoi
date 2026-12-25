@@ -1,2 +1,45 @@
 README.md
 bootstrap.sh
+Brewfile
+
+{{ if eq .chezmoi.os "darwin" -}}
+# --- Not applied on macOS ----------------------------------------------------
+# Linux install scripts (macOS uses 20-brew-bundle.sh + Brewfile instead)
+10-connect-wifi.sh
+20-install-packages.sh
+30-install-npm-globals.sh
+
+# bash + KDE config
+.bashrc
+.config/kglobalshortcutsrc
+.config/khotkeysrc
+.config/k*rc
+.config/kdeglobals
+.config/kdedefaults
+.config/plasma*
+.config/powerdevilrc
+.config/gtk*
+
+# Personal secrets stay off the Mac. Ignored entries are never rendered, so
+# macOS needs no Bitwarden session at all.
+.aws
+.config/gh
+.gmail-mcp
+.ssh
+intelephense
+
+# ~/.npmrc here holds a registry auth token; never overwrite it. Homebrew's npm
+# prefix is user-writable, so the Linux ~/.npm-global reroute isn't needed.
+.npmrc
+
+# The Mac keeps its own CLAUDE.md and gets the two agents from plugins.
+# settings.json and the status line are shared.
+.claude/CLAUDE.md
+.claude/agents
+.claude/scripts
+{{ else -}}
+# --- Not applied on Linux ----------------------------------------------------
+20-brew-bundle.sh
+.zshrc
+.zprofile
+{{ end -}}
