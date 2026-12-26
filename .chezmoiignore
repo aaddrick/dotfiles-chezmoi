@@ -2,6 +2,9 @@ README.md
 bootstrap.sh
 Brewfile
 
+# Each machine keeps its own, and this repo is public.
+.claude/CLAUDE.md
+
 {{ if eq .chezmoi.os "darwin" -}}
 # --- Not applied on macOS ----------------------------------------------------
 # Linux install scripts (macOS uses 20-brew-bundle.sh + Brewfile instead)
@@ -22,9 +25,8 @@ intelephense
 # prefix is user-writable, so the Linux ~/.npm-global reroute isn't needed.
 .npmrc
 
-# The Mac keeps its own CLAUDE.md and gets the two agents from plugins.
-# settings.json and the status line are shared.
-.claude/CLAUDE.md
+# The Mac gets the two agents from plugins. settings.json and the status line
+# are shared.
 .claude/agents
 .claude/scripts
 {{ else -}}

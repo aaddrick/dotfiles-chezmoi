@@ -32,7 +32,7 @@ The same command works on an Apple silicon Mac. It installs Homebrew and chezmoi
 | Shell | `.bashrc` + untracked `~/.bashrc.local`, `~/.bashenv.local` | `.zshrc` + untracked `~/.zshrc.local` |
 | Secrets | Bitwarden | None applied |
 | Commit signing | Always | Only if `~/.ssh/github_signing.pub` exists |
-| Claude Code | Settings, plugins, status line, skills, agents, `CLAUDE.md` | Shared settings, status line and skills |
+| Claude Code | Settings, plugins, status line, skills, agents | Shared settings, status line and skills |
 | Auto-push after `chezmoi edit` | Yes | No |
 
 There is no macOS equivalent yet for the KDE shortcuts.
